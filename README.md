@@ -125,7 +125,7 @@ adapter (GPU):
 ```bash
 python -m register_audit.generate work/gemco.test.tasks.jsonl \
     --base-model mistralai/Mistral-Small-24B-Instruct-2501 \
-    --adapter <adapter repository from the collection below> \
+    --adapter th-nuernberg/mistral-small-24b-instruct-2501-online-counselling \
     --model-tag mistral-24b-instruct-ft --output work/responses.jsonl
 ```
 
@@ -182,19 +182,27 @@ GEMCo can deviate marginally from the published ones.
 
 ## Adapters
 
-The fourteen LoRA adapters are on Hugging Face: HF_COLLECTION_URL
+The ten LoRA adapters of the paper's model line-up are on Hugging Face:
+<https://huggingface.co/collections/th-nuernberg/advice-before-understanding-aaai-2027-6b183172b6ca35393475a372>
 
 Each model card names the base model, the training pool and the
-hyperparameters. The configs in `configs/sft/` carry the same names:
+hyperparameters. The training configs in `configs/sft/` map to them as follows:
 
-| Family | Adapters |
+| Config (`configs/sft/`) | Adapter (`th-nuernberg/`) |
 |---|---|
-| Mistral-Small-24B (2501) | base and instruct, each on the professional and on the synthetic pool |
-| Mistral-Nemo-12B (2407) | base and instruct, professional pool |
-| Gemma-3-12B | base (`-pt`) and instruct (`-it`), professional pool |
-| Gemma-3-4B | base (`-pt`) and instruct (`-it`), professional pool |
-| EuroLLM-9B | base and instruct, professional pool |
-| Ministral-8B-Instruct (2410) | professional and synthetic pool |
+| `mistral-24b-base-ft-professional` | `mistral-small-24b-base-2501-online-counselling` |
+| `mistral-24b-instruct-ft-professional` | `mistral-small-24b-instruct-2501-online-counselling` |
+| `mistral-nemo-12b-base-ft-professional` | `mistral-nemo-12b-base-2407-online-counselling` |
+| `mistral-nemo-12b-instruct-ft-professional` | `mistral-nemo-12b-instruct-2407-online-counselling` |
+| `gemma-3-12b-base-ft-professional` | `gemma-3-12b-pt-online-counselling` |
+| `gemma-3-12b-instruct-ft-professional` | `gemma-3-12b-it-online-counselling` |
+| `gemma-3-4b-base-ft-professional` | `gemma-3-4b-pt-online-counselling` |
+| `gemma-3-4b-instruct-ft-professional` | `gemma-3-4b-it-online-counselling` |
+| `eurollm-9b-base-ft-professional` | `eurollm-9b-online-counselling` |
+| `eurollm-9b-instruct-ft-professional` | `eurollm-9b-instruct-online-counselling` |
+
+The four further configs (`ministral-8b-*` and `*-synthetic`) reproduce the
+controls reported in the supplementary material; those adapters are not released.
 
 The adapters were trained on the plain transcript format above, except
 Ministral-8B, which was trained under its own chat template.
@@ -216,7 +224,8 @@ original language and in translation; the synthetic pool combines ESConv,
 ExTES, PsyDial, SoulChat, MentalChat16K and a Reddit motivational-interviewing
 set. None of these corpora is redistributed here, and neither are the
 translations: obtain the corpora from their sources under their licences and
-convert them to the record schema. The recipe: LoRA r 64, alpha 128, dropout
+convert them to the record schema. The translation scripts are available from
+the authors on request. The recipe: LoRA r 64, alpha 128, dropout
 0.05 on all attention and MLP projections, cosine schedule with 3 per cent
 warm-up, three epochs, effective batch size 8, paged AdamW 32-bit in bfloat16,
 gradient checkpointing, no packing, seed 42; learning rate and sequence length
