@@ -1,0 +1,49 @@
+# Adapter: ministral-8b-instruct-ft-synthetic
+# Base model mistralai/Ministral-8B-Instruct-2410, synthetic pool (German and English).
+
+base_model: mistralai/Ministral-8B-Instruct-2410
+model_revision: main
+
+train_jsonl: data/multilingual_sft/synth_de_en/train.jsonl
+output_dir: checkpoints/ministral-8b-instruct-ft-synthetic
+run_name: ministral-8b-instruct-ft-synthetic
+
+# the model's own chat template; loss on the assistant reply only
+use_native_chat_template: true
+response_template: "[/INST]"
+
+# backbone trained unquantised (bf16)
+
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  precision: bf16
+  # product = effective batch size; the split adapts to GPU memory (register_audit.vram)
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  num_train_epochs: 3
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  optim: paged_adamw_32bit
+  gradient_checkpointing: true
+  max_seq_length: 4096
+  packing: false
+  seed: 42
+
+logging:
+  logging_steps: 25
+  save_steps: 1000
+  save_total_limit: 1
+  report_to: ["none"]
+
+# approximate GPU memory of the loaded model, used for batch sizing
+model_vram_gb: 10

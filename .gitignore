@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+# local working data, generations and checkpoints never go into the repository
+work/
+data/
+checkpoints/
+GEMCo/
+*.jsonl
+!tests/fixtures/*.jsonl

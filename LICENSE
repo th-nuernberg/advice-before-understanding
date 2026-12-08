@@ -1,0 +1,39 @@
+Research-Only Licence, No Clinical Use
+======================================
+
+Copyright (c) 2026 Philipp Steigerwald, Eric Rudolph, Jens Albrecht
+(Technische Hochschule Nürnberg Georg Simon Ohm)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and the accompanying materials (the "Software"), to use,
+copy, modify and distribute the Software for research and teaching purposes,
+subject to the following conditions.
+
+1. Attribution. The above copyright notice, this permission notice and a
+   citation of the accompanying publication must be included in all copies or
+   substantial portions of the Software.
+
+2. No clinical use. The Software must not be used to provide, support or
+   substitute counselling, psychotherapy, crisis intervention or any other
+   care delivered to a person seeking help, whether supervised or not. It is
+   a measurement instrument, not a clinical tool, and nothing in it has been
+   validated for clinical deployment.
+
+3. No re-identification. The Software must not be used to identify any person
+   appearing in counselling material, nor to reconstruct records from which
+   identifying detail has been removed.
+
+4. Derivative works. Redistributed or derived versions must carry this
+   licence, including conditions 2 and 3.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party components keep their own licences. Model adapters released
+alongside this code are covered by the licence of their upstream base model in
+addition to the terms above.
